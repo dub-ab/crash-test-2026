@@ -33,6 +33,7 @@ Designed as a family-friendly educational game, Crash Test 2026 supports multipl
 | Easy      | 6     |
 | Normal    | 6     |
 | Hard      | 4     |
+
 ***Easy mode** exposes the first and last letters of the word.*
 
 ## Keyboard Layouts
