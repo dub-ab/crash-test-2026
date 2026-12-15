@@ -28,11 +28,12 @@ Designed as a family-friendly educational game, Crash Test 2026 supports multipl
 6. Reveal the entire word before reaching the maximum number of mistakes.
 
 ## Difficulty Modes
-| Modes     | Mistakes Allowed |
-| ---       | ---   |
-| Easy      | 6     |
-| Normal    | 6     |
-| Hard      | 4     |
+
+| Mode | Mistakes Allowed | Special Rules |
+|------|------------------|---------------|
+| Easy | 6 | First and last letters revealed |
+| Normal | 6 | No free letters |
+| Hard | 4 | No free letters |
 
 ***Easy mode** exposes the first and last letters of the word.*
 
