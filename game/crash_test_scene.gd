@@ -1,27 +1,33 @@
 extends Control
 
 # Gameplay
+
+# Settings Overlay
+
+# Profile Manager Overlay
+
+# Word List Overlay
 @onready var settings_overlay: Control = $SettingsOverlay
-@onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
+@onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
 @onready var keyboard_container: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer
 @onready var alpha_grid: GridContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid
 @onready var alpha_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel
 @onready var qwerty_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel
-@onready var keyboard_layout_option_button: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton
-@onready var admin_pin_line_edit: LineEdit = $SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminPinLineEdit
-@onready var unlocked_admin_hbox: HBoxContainer = $SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox
+@onready var keyboard_layout_option_button: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton
+@onready var admin_pin_line_edit: LineEdit = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminPinLineEdit
+@onready var unlocked_admin_hbox: HBoxContainer = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox
 @onready var profile_manager_overlay: Control = $ProfileManagerOverlay
 @onready var word_list_manager_overlay: Control = $WordListManagerOverlay
 @onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
-@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar/HintButton
-@onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
-@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
-@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
-@onready var difficulty_options: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow/DifficultyOptions
+@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
+@onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
+@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
+@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
+@onready var difficulty_options: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/DifficultyRow/DifficultyOptions
 
 
 var word_list: Array[String] = []
-var max_mistakes: int = 8
+var max_mistakes: int = 6
 var guessed_letters: Array[String] = []
 var wrong_letters: Array[String] = []
 var selected_word: String = ""
@@ -148,7 +154,7 @@ func apply_difficulty() -> void:
         Difficulty.HARD:
             max_mistakes = 4
 
-    update_misses_label()
+    new_game()
     
 
 func apply_keyboard_layout() -> void:
