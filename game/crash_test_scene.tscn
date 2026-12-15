@@ -1,0 +1,989 @@
+[gd_scene format=3 uid="uid://csghbt3cu6da"]
+
+[ext_resource type="Script" uid="uid://ci6og1llxv7dc" path="res://game/crash_test_scene.gd" id="1_e2rbh"]
+[ext_resource type="Texture2D" uid="uid://d3qum5i6euelk" path="res://assets/art/background.png" id="2_okfu2"]
+[ext_resource type="Theme" uid="uid://4ib3hu3cqkc8" path="res://global/settings_button_theme.tres" id="3_hg603"]
+[ext_resource type="Theme" uid="uid://c1ooaye46twsc" path="res://global/button_theme.tres" id="3_shpn6"]
+[ext_resource type="FontFile" uid="uid://b1kjfrctinqkw" path="res://assets/fonts/RobotoMono-VariableFont_wght.ttf" id="4_2ixh6"]
+[ext_resource type="Texture2D" uid="uid://3p8k1lhki5c0" path="res://assets/art/7_segment_crash_test_dummy_cropped.png" id="4_olvgr"]
+[ext_resource type="StyleBox" uid="uid://bdprs1khttmh8" path="res://global/new_style_box_flat.tres" id="6_hg603"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olvgr"]
+bg_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hg603"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_midjw"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(0, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkow8"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(213, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iwro"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(426, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hdh7"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(639, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7763"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(852, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujpr6"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(1065, 0, 213, 390)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85svk"]
+atlas = ExtResource("4_olvgr")
+region = Rect2(1278, 0, 213, 390)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kx3iu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_midjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkow8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3iwro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hdh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7763")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujpr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85svk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_midjw"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.16, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8235294, 0.15686275, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="CrashTestScene" type="Control" unique_id=547384472]
+custom_maximum_size = Vector2(600, 800)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e2rbh")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1345676906]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_okfu2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GameplayContainer" type="Control" parent="." unique_id=1759556913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HeaderMargin" type="MarginContainer" parent="GameplayContainer" unique_id=1787327127]
+custom_minimum_size = Vector2(600, 40)
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 57.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 19
+theme_override_constants/margin_bottom = 8
+
+[node name="HeaderBar" type="HBoxContainer" parent="GameplayContainer/HeaderMargin" unique_id=1072581119]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HeaderBarSpacer" type="Control" parent="GameplayContainer/HeaderMargin/HeaderBar" unique_id=1461865322]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameplaySettingsButton" type="Button" parent="GameplayContainer/HeaderMargin/HeaderBar" unique_id=1390362]
+layout_mode = 2
+tooltip_text = "Settings"
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_hg603")
+text = "⚙"
+
+[node name="GameplayMargin" type="MarginContainer" parent="GameplayContainer" unique_id=1498648657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 223
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin" unique_id=1066043624]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="StatusLabelPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=870495647]
+custom_maximum_size = Vector2(-1, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_olvgr")
+
+[node name="StatusLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel" unique_id=1474823030]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09019608, 0.09803922, 0.09803922, 1)
+text = "A survival puzzle game of letter-guessing mechanical safety"
+horizontal_alignment = 1
+
+[node name="FigureContent" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=793059741]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="FigurePanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/FigureContent" unique_id=1754333512]
+custom_minimum_size = Vector2(220, 220)
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hg603")
+
+[node name="DummyRig2d" type="Node2D" parent="GameplayContainer/GameplayMargin/VBoxContainer/FigureContent/FigurePanel" unique_id=1646776244]
+position = Vector2(110, 110)
+
+[node name="DummyAnim" type="AnimatedSprite2D" parent="GameplayContainer/GameplayMargin/VBoxContainer/FigureContent/FigurePanel/DummyRig2d" unique_id=392832201]
+scale = Vector2(0.545, 0.545)
+sprite_frames = SubResource("SpriteFrames_kx3iu")
+
+[node name="StageController" type="Node2D" parent="GameplayContainer/GameplayMargin/VBoxContainer/FigureContent/FigurePanel/DummyRig2d" unique_id=1548524695]
+
+[node name="GameplayVBox" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=415506007]
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="WordContent" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox" unique_id=1700435355]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="WordPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent" unique_id=194498968]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_midjw")
+
+[node name="MarginContainer" type="MarginContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel" unique_id=1837842815]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer" unique_id=706218511]
+layout_mode = 2
+
+[node name="CurrentWordLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=819650557]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_2ixh6")
+theme_override_font_sizes/font_size = 22
+
+[node name="HSeparator" type="HSeparator" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1866856177]
+layout_mode = 2
+
+[node name="MissesLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1265895123]
+layout_mode = 2
+text = "Misses: 0 / x"
+
+[node name="UsedLettersLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1556397913]
+layout_mode = 2
+
+[node name="KeyboardContainer" type="CenterContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox" unique_id=99002360]
+layout_mode = 2
+
+[node name="AlphaKeyboardPanel" type="CenterContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer" unique_id=1751412523]
+layout_mode = 2
+
+[node name="AlphaGrid" type="GridContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel" unique_id=18863144]
+layout_mode = 2
+theme = ExtResource("3_hg603")
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 7
+
+[node name="AButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=953970173]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "A"
+
+[node name="BButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=496518419]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "B"
+
+[node name="CButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1439490394]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "C"
+
+[node name="DButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1376717221]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "D"
+
+[node name="EButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=669986249]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "E"
+
+[node name="FButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1247869266]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "F"
+
+[node name="GButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1483450130]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "G"
+
+[node name="HButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1445890861]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "H"
+
+[node name="IButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1353356177]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "I"
+
+[node name="JButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=727550417]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "J"
+
+[node name="KButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1595993060]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "K"
+
+[node name="LButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=2097397279]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "L"
+
+[node name="MButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=119112979]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "M"
+
+[node name="NButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1032674930]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "N"
+
+[node name="OButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1134703431]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "O"
+
+[node name="PButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1375934700]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "P"
+
+[node name="QButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1354088564]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "Q"
+
+[node name="RButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=917640740]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "R"
+
+[node name="SButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1135926167]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "S"
+
+[node name="TButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1037497584]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "T"
+
+[node name="UButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1669357816]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "U"
+
+[node name="VButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1954477164]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "V"
+
+[node name="WButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1649405073]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "W"
+
+[node name="XButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=811292630]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "X"
+
+[node name="YButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=1843163805]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "Y"
+
+[node name="ZButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid" unique_id=733820149]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+text = "Z"
+
+[node name="QwertyKeyboardPanel" type="CenterContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer" unique_id=1635005319]
+visible = false
+layout_mode = 2
+
+[node name="QwertyRows" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel" unique_id=282662141]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row1HBoxContainer" type="HBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows" unique_id=1149316861]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="QButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=956754330]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "Q"
+
+[node name="WButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=159593887]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "W"
+
+[node name="EButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=1159646414]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "E"
+
+[node name="RButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=1754476665]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "R"
+
+[node name="TButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=1300233917]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "T"
+
+[node name="YButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=417757757]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "Y"
+
+[node name="UButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=373604833]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "U"
+
+[node name="IButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=127905283]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "I"
+
+[node name="OButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=1895244344]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "O"
+
+[node name="PButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row1HBoxContainer" unique_id=650926217]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "P"
+
+[node name="Row2HBoxContainer" type="HBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows" unique_id=932693707]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LeftSpacer" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=514436331]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="AButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=213196924]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "A"
+
+[node name="SButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=766354279]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "S"
+
+[node name="DButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=1544421040]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "D"
+
+[node name="FButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=225866212]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "F"
+
+[node name="GButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=561324847]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "G"
+
+[node name="HButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=1842190254]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "H"
+
+[node name="JButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=424392819]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "J"
+
+[node name="KButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=169286489]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "K"
+
+[node name="LButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=525259952]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "L"
+
+[node name="RightSpacer" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row2HBoxContainer" unique_id=82425997]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="Row3HBoxContainer" type="HBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows" unique_id=1568520727]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="LeftSpacer1" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1528393997]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="LeftSpacer2" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1392938749]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="ZButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=898913786]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "Z"
+
+[node name="XButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=304484975]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "X"
+
+[node name="CButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=81870016]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "C"
+
+[node name="VButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1057053153]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "V"
+
+[node name="BButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1763337642]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "B"
+
+[node name="NButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1592842371]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "N"
+
+[node name="MButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=1547121565]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+text = "M"
+
+[node name="RightSpacer2" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=365184826]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="RightSpacer1" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel/QwertyRows/Row3HBoxContainer" unique_id=450379618]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme = ExtResource("3_hg603")
+
+[node name="FooterBar" type="HBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox" unique_id=1792720272]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="NewGameButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar" unique_id=970922554]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "New Game"
+
+[node name="HintButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar" unique_id=724201418]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Hint"
+
+[node name="QuitButton" type="Button" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar" unique_id=767623827]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Quit"
+
+[node name="SettingsOverlay" type="Control" parent="." unique_id=892472829]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="SettingsOverlay" unique_id=581809995]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsOverlay" unique_id=326354793]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="SettingsOverlay/CenterContainer" unique_id=697244030]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_hg603")
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsOverlay/CenterContainer/PanelContainer" unique_id=1683446572]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=1313127772]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SettingsPanelTitleLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=366652367]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "⚙️ Settings"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1961664042]
+layout_mode = 2
+
+[node name="DifficultyRow" type="HBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1303324285]
+layout_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow" unique_id=1632440399]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyRowSpace" type="Control" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow" unique_id=1676745364]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DifficultyOptions" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow" unique_id=1489378202]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Normal"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="KeyboardLayoutRow" type="HBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=869206200]
+layout_mode = 2
+
+[node name="KeyboardLayoutLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeyboardLayoutRow" unique_id=274549956]
+layout_mode = 2
+text = "Keyboard Layout"
+
+[node name="KeyboardLayoutSpacer" type="Control" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeyboardLayoutRow" unique_id=1136741945]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KeyboardLayoutOptionButton" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeyboardLayoutRow" unique_id=593059054]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+selected = 0
+item_count = 2
+popup/item_0/text = "ABC"
+popup/item_0/id = 0
+popup/item_1/text = "QWERTY"
+popup/item_1/id = 1
+
+[node name="WordListRow" type="HBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=567228182]
+layout_mode = 2
+
+[node name="WordListLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/WordListRow" unique_id=454113238]
+layout_mode = 2
+text = "Word Lists"
+
+[node name="WordListSpacer" type="Control" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/WordListRow" unique_id=649304286]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WordListOptionButton" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/WordListRow" unique_id=934280221]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+selected = 0
+item_count = 3
+popup/item_0/text = "Animals"
+popup/item_0/id = 0
+popup/item_1/text = "Vegetables"
+popup/item_1/id = 1
+popup/item_2/text = "Minerals"
+popup/item_2/id = 2
+
+[node name="HSeparator2" type="HSeparator" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1433059264]
+layout_mode = 2
+
+[node name="AdministrationPanelLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=521011478]
+layout_mode = 2
+text = "Administration"
+
+[node name="AdminAccessRow" type="VBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=916300873]
+layout_mode = 2
+
+[node name="LockedAdminHBox" type="HBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow" unique_id=715921788]
+layout_mode = 2
+
+[node name="AdminAccessLabel" type="Label" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox" unique_id=1322550795]
+layout_mode = 2
+text = "Admin Access"
+
+[node name="SpaceControl1" type="Control" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox" unique_id=637523078]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AdminPinLineEdit" type="LineEdit" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox" unique_id=1195770116]
+custom_minimum_size = Vector2(82, 0)
+layout_mode = 2
+placeholder_text = "Enter PIN"
+max_length = 5
+secret = true
+
+[node name="SpaceControl2" type="Control" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox" unique_id=755253012]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AdminAccessUnlockButton" type="Button" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox" unique_id=983325003]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Unlock"
+
+[node name="UnlockedAdminHBox" type="HBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow" unique_id=994966949]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ManageProfilesButton" type="Button" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox" unique_id=2060155774]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Manage Profiles"
+
+[node name="ManageWordListsButton" type="Button" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox" unique_id=1600770764]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Manage Word Lists"
+
+[node name="SettingsOverlayCloseButton" type="Button" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=978182993]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Close"
+
+[node name="ProfileManagerOverlay" type="Control" parent="." unique_id=298566817]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="ProfileManagerOverlay" unique_id=881622264]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="ProfileManagerOverlay" unique_id=1522337817]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ProfileManagerOverlay/CenterContainer" unique_id=2127866735]
+custom_minimum_size = Vector2(360, 300)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_hg603")
+
+[node name="MarginContainer" type="MarginContainer" parent="ProfileManagerOverlay/CenterContainer/PanelContainer" unique_id=739717070]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=717453103]
+layout_mode = 2
+
+[node name="ProfilesManagementTitleLabel" type="Label" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1651008516]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "👤 Profiles"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=843081131]
+layout_mode = 2
+
+[node name="CurrentProfileLabel" type="Label" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1322461714]
+layout_mode = 2
+text = "Profiles"
+
+[node name="ProfileItemList" type="ItemList" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1348725001]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+item_count = 2
+item_0/text = "Phé"
+item_1/text = "Cai"
+
+[node name="DeleteProfileButton" type="Button" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=360500391]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Delete Selected"
+
+[node name="HSeparator2" type="HSeparator" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=490610999]
+layout_mode = 2
+
+[node name="NewProfileLabel" type="Label" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2005002251]
+layout_mode = 2
+text = "New Profile"
+
+[node name="NewProfileLineEdit" type="LineEdit" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1700038723]
+layout_mode = 2
+placeholder_text = "Enter Profile name..."
+
+[node name="CreateProfileButton" type="Button" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=104832400]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Create"
+
+[node name="HBoxContainer" type="HSeparator" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1195091205]
+layout_mode = 2
+
+[node name="ProfilesManagementCloseButton" type="Button" parent="ProfileManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=885060252]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Close"
+
+[node name="WordListManagerOverlay" type="Control" parent="." unique_id=496414973]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="WordListManagerOverlay" unique_id=999318765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="WordListManagerOverlay" unique_id=1161748087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="WordListManagerOverlay/CenterContainer" unique_id=1762880081]
+custom_minimum_size = Vector2(360, 300)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("6_hg603")
+
+[node name="MarginContainer" type="MarginContainer" parent="WordListManagerOverlay/CenterContainer/PanelContainer" unique_id=1478409446]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer" unique_id=204434391]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WordListTitleLabel" type="Label" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1385782533]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "📖 Word Lists"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=296650626]
+layout_mode = 2
+
+[node name="ListNameLabel" type="Label" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=828461831]
+layout_mode = 2
+text = "List Name"
+
+[node name="WordListOptions" type="OptionButton" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=959876853]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+selected = 0
+item_count = 3
+popup/item_0/text = "Animals"
+popup/item_0/id = 0
+popup/item_1/text = "Vegetables"
+popup/item_1/id = 1
+popup/item_2/text = "Minerals"
+popup/item_2/id = 2
+
+[node name="WordsLabel" type="Label" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=936461208]
+layout_mode = 2
+text = "Words"
+
+[node name="WordItemList" type="ItemList" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=362346013]
+custom_minimum_size = Vector2(60, 120)
+layout_mode = 2
+item_count = 4
+item_0/text = "Dog"
+item_1/text = "Cat"
+item_2/text = "Horse"
+item_3/text = "Hawk"
+
+[node name="NewWordLineEdit" type="LineEdit" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1243472175]
+layout_mode = 2
+
+[node name="ActionHBoxContainer" type="HBoxContainer" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1858081438]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("3_hg603")
+
+[node name="AddWordButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ActionHBoxContainer" unique_id=452259909]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Add Word"
+
+[node name="DeleteWordButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ActionHBoxContainer" unique_id=389579924]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Delete Word"
+
+[node name="HSeparator2" type="HSeparator" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=648820506]
+layout_mode = 2
+
+[node name="ButtonRowContainer" type="HBoxContainer" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=210915364]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="WordListManagerSaveButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1519389124]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Save"
+
+[node name="WordListManagerCloseButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1613180973]
+layout_mode = 2
+theme = ExtResource("3_shpn6")
+text = "Close"
+
+[connection signal="pressed" from="GameplayContainer/HeaderMargin/HeaderBar/GameplaySettingsButton" to="." method="_on_gameplay_settings_button_pressed"]
+[connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar/HintButton" to="." method="_on_hint_button_pressed"]
+[connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/FooterBar/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow/DifficultyOptions" to="." method="_on_difficulty_options_item_selected"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton" to="." method="_on_keyboard_layout_option_button_item_selected"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SettingsOverlayCloseButton" to="." method="_on_settings_overlay_close_button_pressed"]

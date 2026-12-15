@@ -1,0 +1,17 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Build exports & archives
+/exports/
+*.apk
+*.aab
+*.zip
+*.exe
+*.x86_64
+
+# Editor & OS files
+.vscode/*
+!.vscode/launch.json
+.DS_Store
+Thumbs.db
