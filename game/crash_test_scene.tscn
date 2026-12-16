@@ -6,11 +6,13 @@
 [ext_resource type="Theme" uid="uid://c1ooaye46twsc" path="res://global/button_theme.tres" id="3_shpn6"]
 [ext_resource type="FontFile" uid="uid://b1kjfrctinqkw" path="res://assets/fonts/RobotoMono-VariableFont_wght.ttf" id="4_2ixh6"]
 [ext_resource type="Texture2D" uid="uid://3p8k1lhki5c0" path="res://assets/art/7_segment_crash_test_dummy_cropped.png" id="4_olvgr"]
+[ext_resource type="StyleBox" uid="uid://d0fptxspxnb4u" path="res://global/settings_badge_style.tres" id="5_ujpr6"]
 [ext_resource type="StyleBox" uid="uid://bdprs1khttmh8" path="res://global/panel_container_style_box_flat.tres" id="6_hg603"]
 [ext_resource type="Script" uid="uid://cp2de53qvore1" path="res://game/settings_overlay.gd" id="7_vkow8"]
 [ext_resource type="Theme" uid="uid://bc5ujhobwvdda" path="res://global/line_edit_theme.tres" id="8_midjw"]
 [ext_resource type="Script" uid="uid://b3rjdbuev3gug" path="res://game/profile_manager_overlay.gd" id="10_2hdh7"]
 [ext_resource type="Script" uid="uid://bgxhlsupap02x" path="res://game/word_list_manager_overlay.gd" id="11_d7763"]
+[ext_resource type="Script" uid="uid://d4mpgssle2wj3" path="res://game/game_audio_manager.gd" id="12_d7763"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olvgr"]
 content_margin_left = 12.0
@@ -218,16 +220,66 @@ theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer" unique_id=706218511]
 layout_mode = 2
+theme_override_constants/separation = 10
 
-[node name="CategoryLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1534838488]
+[node name="SettingsDisplayContainer" type="HBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1099240918]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Category: selected_word_list"
+
+[node name="DifficultyPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer" unique_id=596345924]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_ujpr6")
+
+[node name="DifficultySettingsContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/DifficultyPanel" unique_id=932734573]
+layout_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/DifficultyPanel/DifficultySettingsContainer" unique_id=584688753]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.078431375, 0.08627451, 0.09803922, 1)
+theme_override_font_sizes/font_size = 12
+text = "Difficulty"
+horizontal_alignment = 1
+
+[node name="CurrentDifficulty" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/DifficultyPanel/DifficultySettingsContainer" unique_id=218906013]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.078431375, 0.08627451, 0.09803922, 1)
+theme_override_font_sizes/font_size = 12
+text = "HARD"
+horizontal_alignment = 1
+
+[node name="SettingsDisplaySpacer" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer" unique_id=1379453946]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CategoryPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer" unique_id=374270604]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_ujpr6")
+
+[node name="CategorySettingsContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/CategoryPanel" unique_id=1345651897]
+layout_mode = 2
+
+[node name="CategoryLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/CategoryPanel/CategorySettingsContainer" unique_id=1534838488]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.078431375, 0.08627451, 0.09803922, 1)
+theme_override_font_sizes/font_size = 12
+text = "Category"
+horizontal_alignment = 1
+
+[node name="CurrentCategory" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/CategoryPanel/CategorySettingsContainer" unique_id=2097292297]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.078431375, 0.08627451, 0.09803922, 1)
+theme_override_font_sizes/font_size = 12
+text = "veggies"
+horizontal_alignment = 1
+
+[node name="HorizontalSpace" type="Control" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=387702756]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
 
 [node name="CurrentWordLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=819650557]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_2ixh6")
 theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1866856177]
 layout_mode = 2
@@ -983,6 +1035,21 @@ text = "Save"
 layout_mode = 2
 theme = ExtResource("3_shpn6")
 text = "Cancel"
+
+[node name="GameAudioManager" type="Node" parent="." unique_id=34287541]
+script = ExtResource("12_d7763")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=1768709695]
+
+[node name="CorrectPlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=724762342]
+
+[node name="WrongPlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=57568563]
+
+[node name="HintPlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=257438550]
+
+[node name="WinPlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=655526643]
+
+[node name="LosePlayer" type="AudioStreamPlayer" parent="GameAudioManager" unique_id=1084327892]
 
 [connection signal="pressed" from="GameplayContainer/HeaderMargin/HeaderBar/GameplaySettingsButton" to="." method="_on_gameplay_settings_button_pressed"]
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/NewGameButton" to="." method="_on_new_game_button_pressed"]

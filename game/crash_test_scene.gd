@@ -2,11 +2,30 @@
 extends Control
 
 # ================
+# Components
+# ================
+
+# Settings Overlay
+@onready var settings_overlay: SettingsOverlay = $SettingsOverlay
+
+# Profile Manager Overlay
+@onready var profile_manager_overlay: ProfileManagerOverlay = $ProfileManagerOverlay
+
+# Word List Overlay
+@onready var word_list_manager_overlay: WordListManagerOverlay = $WordListManagerOverlay
+
+# Audio Manager
+@onready var game_audio_manager: GameAudioManager = $GameAudioManager
+
+# ================
 # Gameplay
 # ================
 # Word Content
-@onready var category_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CategoryLabel
+@onready var current_difficulty: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/DifficultyPanel/DifficultySettingsContainer/CurrentDifficulty
+@onready var current_category: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/SettingsDisplayContainer/CategoryPanel/CategorySettingsContainer/CurrentCategory
 @onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
+
+
 @onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
 @onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
 
@@ -22,17 +41,6 @@ extends Control
 
 @onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
 @onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
-
-
-# Settings Overlay
-@onready var settings_overlay: SettingsOverlay = $SettingsOverlay
-
-# Profile Manager Overlay
-@onready var profile_manager_overlay: ProfileManagerOverlay = $ProfileManagerOverlay
-
-# Word List Overlay
-@onready var word_list_manager_overlay: WordListManagerOverlay = $WordListManagerOverlay
-
 
 var word_list: Array[String] = []
 var max_mistakes: int = 6
@@ -137,6 +145,9 @@ func new_game() -> void:
     if word_list.is_empty():
         return
 
+    mistakes = 0
+    hints_used = 0
+    hint_button.disabled = false
     status_label.text = "A survival puzzle game of letter-guessing mechanical safety"
     status_label.add_theme_color_override(
         "font_color",
@@ -160,18 +171,14 @@ func new_game() -> void:
         if first_letter != last_letter:
             guessed_letters.append(last_letter)
 
-
-    mistakes = 0
-    hints_used = 0
-    hint_button.disabled = false
-
     update_hint_button()
-
     update_word_display()
     update_missed_letters()
     update_misses_label()
     update_figure()
     update_category_label(selected_word_list)
+    update_difficulty_label()
+    game_audio_manager.play_music()
 
 
 ## Applies rules for the currently selected difficulty.
@@ -241,6 +248,8 @@ func win_game() -> void:
     )
     disable_keyboard()
 
+    game_audio_manager.play_win()
+
 
 ## Ends the current game with a loss.
 ## Reveals the answer, displays a loss message, disables
@@ -255,6 +264,8 @@ func lose_game() -> void:
     current_word_label.text = selected_word
     hint_button.disabled = true
     disable_keyboard()
+
+    game_audio_manager.play_lose()
 
 
 ## Returns true when every letter in the selected word
@@ -377,9 +388,19 @@ func update_keyboard_layout() -> void:
 ## Updates the category label to display the currently
 ## selected word list.
 func update_category_label(new_label: String) -> void:
-    category_label.text = "Category: " + new_label
+    current_category.text = new_label
 
-## 
+
+## Refreshes the difficulty indicator to reflect the
+## currently active gameplay difficulty.
+func update_difficulty_label() -> void:
+    match selected_difficulty:
+        Difficulty.EASY:
+            current_difficulty.text = "Easy"
+        Difficulty.NORMAL:
+            current_difficulty.text = "Normal"
+        Difficulty.HARD:
+            current_difficulty.text = "Hard"
 
 # =================
 # Keyboard Helpers
@@ -496,6 +517,7 @@ func _on_hint_button_pressed() -> void:
     refresh_keyboard_buttons()
 
     hints_used += 1
+    game_audio_manager.play_hint()
 
     update_hint_button()
     update_word_display()
@@ -515,8 +537,10 @@ func _on_letter_button_pressed(button: Button) -> void:
 
     if selected_word.contains(letter):
         guessed_letters.append(letter)
+        game_audio_manager.play_correct()
     else:
         wrong_letters.append(letter)
+        game_audio_manager.play_wrong()
         process_wrong_guess()
 
         if mistakes >= max_mistakes:
