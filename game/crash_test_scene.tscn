@@ -7,7 +7,10 @@
 [ext_resource type="FontFile" uid="uid://b1kjfrctinqkw" path="res://assets/fonts/RobotoMono-VariableFont_wght.ttf" id="4_2ixh6"]
 [ext_resource type="Texture2D" uid="uid://3p8k1lhki5c0" path="res://assets/art/7_segment_crash_test_dummy_cropped.png" id="4_olvgr"]
 [ext_resource type="StyleBox" uid="uid://bdprs1khttmh8" path="res://global/panel_container_style_box_flat.tres" id="6_hg603"]
+[ext_resource type="Script" uid="uid://cp2de53qvore1" path="res://game/settings_overlay.gd" id="7_vkow8"]
 [ext_resource type="Theme" uid="uid://bc5ujhobwvdda" path="res://global/line_edit_theme.tres" id="8_midjw"]
+[ext_resource type="Script" uid="uid://b3rjdbuev3gug" path="res://game/profile_manager_overlay.gd" id="10_2hdh7"]
+[ext_resource type="Script" uid="uid://bgxhlsupap02x" path="res://game/word_list_manager_overlay.gd" id="11_d7763"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olvgr"]
 content_margin_left = 12.0
@@ -161,7 +164,7 @@ theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin" unique_id=1066043624]
 layout_mode = 2
-theme_override_constants/separation = 26
+theme_override_constants/separation = 12
 
 [node name="StatusLabelPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=870495647]
 custom_maximum_size = Vector2(-1, 30)
@@ -234,7 +237,7 @@ layout_mode = 2
 
 [node name="GameplayVBox" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=415506007]
 layout_mode = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 32
 
 [node name="KeyboardContainer" type="CenterContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox" unique_id=99002360]
 layout_mode = 2
@@ -613,6 +616,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("7_vkow8")
 
 [node name="ColorRect" type="ColorRect" parent="SettingsOverlay" unique_id=581809995]
 layout_mode = 1
@@ -778,6 +782,7 @@ theme = ExtResource("3_shpn6")
 text = "Close"
 
 [node name="ProfileManagerOverlay" type="Control" parent="." unique_id=298566817]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -785,6 +790,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("10_2hdh7")
 
 [node name="ColorRect" type="ColorRect" parent="ProfileManagerOverlay" unique_id=881622264]
 layout_mode = 1
@@ -871,6 +877,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("11_d7763")
 
 [node name="ColorRect" type="ColorRect" parent="WordListManagerOverlay" unique_id=999318765]
 layout_mode = 1
@@ -939,6 +946,7 @@ item_3/text = "Hawk"
 [node name="NewWordLineEdit" type="LineEdit" parent="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1243472175]
 layout_mode = 2
 theme = ExtResource("8_midjw")
+placeholder_text = "Enter new word"
 
 [node name="ActionHBoxContainer" type="HBoxContainer" parent="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer" unique_id=1858081438]
 layout_mode = 2
@@ -967,15 +975,32 @@ layout_mode = 2
 theme = ExtResource("3_shpn6")
 text = "Save"
 
-[node name="WordListManagerCloseButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ButtonRowContainer" unique_id=1613180973]
+[node name="WordListManagerCancelButton" type="Button" parent="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ButtonRowContainer" unique_id=1613180973]
 layout_mode = 2
 theme = ExtResource("3_shpn6")
-text = "Close"
+text = "Cancel"
 
 [connection signal="pressed" from="GameplayContainer/HeaderMargin/HeaderBar/GameplaySettingsButton" to="." method="_on_gameplay_settings_button_pressed"]
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton" to="." method="_on_hint_button_pressed"]
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/QuitButton" to="." method="_on_quit_button_pressed"]
-[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/DifficultyRow/DifficultyOptions" to="." method="_on_difficulty_options_item_selected"]
-[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton" to="." method="_on_keyboard_layout_option_button_item_selected"]
-[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/SettingsOverlayCloseButton" to="." method="_on_settings_overlay_close_button_pressed"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/DifficultyRow/DifficultyOptions" to="SettingsOverlay" method="_on_difficulty_options_item_selected"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton" to="SettingsOverlay" method="_on_keyboard_layout_option_button_item_selected"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListRow/WordListOptionButton" to="SettingsOverlay" method="_on_word_list_option_button_item_selected"]
+[connection signal="text_changed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminPinLineEdit" to="SettingsOverlay" method="_on_admin_pin_line_edit_text_changed"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminAccessUnlockButton" to="SettingsOverlay" method="_on_admin_access_unlock_button_pressed"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox/ManageProfilesButton" to="SettingsOverlay" method="_on_manage_profiles_button_pressed"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox/ManageWordListsButton" to="SettingsOverlay" method="_on_manage_word_lists_button_pressed"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/SettingsOverlayCloseButton" to="SettingsOverlay" method="_on_settings_overlay_close_button_pressed"]
+[connection signal="item_selected" from="ProfileManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ProfileItemList" to="ProfileManagerOverlay" method="_on_profile_item_list_item_selected"]
+[connection signal="pressed" from="ProfileManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/DeleteProfileButton" to="ProfileManagerOverlay" method="_on_delete_profile_button_pressed"]
+[connection signal="text_changed" from="ProfileManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/NewProfileLineEdit" to="ProfileManagerOverlay" method="_on_new_profile_line_edit_text_changed"]
+[connection signal="pressed" from="ProfileManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/CreateProfileButton" to="ProfileManagerOverlay" method="_on_create_profile_button_pressed"]
+[connection signal="pressed" from="ProfileManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ProfilesManagementCloseButton" to="ProfileManagerOverlay" method="_on_profiles_management_close_button_pressed"]
+[connection signal="item_selected" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListOptions" to="WordListManagerOverlay" method="_on_word_list_options_item_selected"]
+[connection signal="item_selected" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/WordItemList" to="WordListManagerOverlay" method="_on_word_item_list_item_selected"]
+[connection signal="text_changed" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/NewWordLineEdit" to="WordListManagerOverlay" method="_on_new_word_line_edit_text_changed"]
+[connection signal="pressed" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ActionHBoxContainer/AddWordButton" to="WordListManagerOverlay" method="_on_add_word_button_pressed"]
+[connection signal="pressed" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ActionHBoxContainer/DeleteWordButton" to="WordListManagerOverlay" method="_on_delete_word_button_pressed"]
+[connection signal="pressed" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ButtonRowContainer/WordListManagerSaveButton" to="WordListManagerOverlay" method="_on_word_list_manager_save_button_pressed"]
+[connection signal="pressed" from="WordListManagerOverlay/CenterContainer/PanelContainer/VBoxContainer/ButtonRowContainer/WordListManagerCancelButton" to="WordListManagerOverlay" method="_on_word_list_manager_cancel_button_pressed"]

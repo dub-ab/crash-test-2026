@@ -1,29 +1,25 @@
 extends Control
 
 # Gameplay
-
-# Settings Overlay
-
-# Profile Manager Overlay
-
-# Word List Overlay
-@onready var settings_overlay: Control = $SettingsOverlay
 @onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
+@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
+@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
+@onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
+@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
+@onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
 @onready var keyboard_container: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer
 @onready var alpha_grid: GridContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid
 @onready var alpha_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel
 @onready var qwerty_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel
-@onready var keyboard_layout_option_button: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton
-@onready var admin_pin_line_edit: LineEdit = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminPinLineEdit
-@onready var unlocked_admin_hbox: HBoxContainer = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox
-@onready var profile_manager_overlay: Control = $ProfileManagerOverlay
-@onready var word_list_manager_overlay: Control = $WordListManagerOverlay
-@onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
-@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
-@onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
-@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
-@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
-@onready var difficulty_options: OptionButton = $SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/DifficultyRow/DifficultyOptions
+
+# Settings Overlay
+@onready var settings_overlay: SettingsOverlay = $SettingsOverlay
+
+# Profile Manager Overlay
+@onready var profile_manager_overlay: ProfileManagerOverlay = $ProfileManagerOverlay
+
+# Word List Overlay
+@onready var word_list_manager_overlay: WordListManagerOverlay = $WordListManagerOverlay
 
 
 var word_list: Array[String] = []
@@ -41,7 +37,6 @@ const ADMIN_PIN: String = "54123"
 # Overlays
 var admin_unlocked: bool = false
 
-var selected_word_list: String = "Animals"
 enum Difficulty {
     EASY,
     NORMAL,
@@ -54,18 +49,30 @@ enum KeyboardLayout {
 var selected_difficulty: Difficulty = Difficulty.EASY
 var selected_keyboard_layout: KeyboardLayout = KeyboardLayout.ABC
 
+var selected_word_list: String = ""
+var available_word_lists: Dictionary = {
+    "Animals": "res://wordlists/animals.txt",
+    "Vegetables": "res://wordlists/vegetables.txt",
+    "Minerals": "res://wordlists/minerals.txt",
+
+}
+
 
 # ================
 # Lifecycle
 # ================
 func _ready() -> void:
-    selected_keyboard_layout = (
-        keyboard_layout_option_button.selected as KeyboardLayout
+    settings_overlay.keyboard_changed.connect(
+        _on_keyboard_changed
     )
-    selected_difficulty = (
-        difficulty_options.selected as Difficulty
+    settings_overlay.difficulty_changed.connect(
+        _on_difficulty_changed
     )
 
+    settings_overlay.settings_overlay_close_requested.connect(
+        _on_settings_overlay_close_button_pressed
+    )
+    selected_word_list = settings_overlay.get_selected_word_list_name()
     load_selected_word_list()
     update_keyboard_layout()
 
@@ -77,8 +84,7 @@ func _ready() -> void:
     update_misses_label()
 
     if not admin_unlocked:
-        admin_pin_line_edit.text = ""
-        unlocked_admin_hbox.visible = false
+        settings_overlay.lock_admin()
         profile_manager_overlay.visible = false
         word_list_manager_overlay.visible = false
 
@@ -86,35 +92,15 @@ func _ready() -> void:
     new_game()
 
 
-# ==============
-# Game Setup
-# ==============
-func load_words(path: String) -> Array[String]:
-    var words: Array[String] = []
-
-    if not FileAccess.file_exists(path):
-        push_error("Word list not found: %s" % path)
-        return words
-
-    var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-
-    while not file.eof_reached():
-        var word: String = file.get_line().strip_edges()
-
-        if not word.is_empty():
-            words.append(word.to_upper())
-
-    return words
-
-
+# ================
+# Game Rules and Game State
+# ================
 func load_selected_word_list() -> void:
-    match selected_word_list:
-        "Animals":
-            word_list = load_words("res://wordlists/animals.txt")
-        "Vegetables":
-            word_list = load_words("res://wordlists/vegetables.txt")
-        "Minerals":
-            word_list = load_words("res://wordlists/minerals.txt")
+    if not available_word_lists.has(selected_word_list):
+        return
+
+    var path: String = available_word_lists[selected_word_list]
+    word_list = load_words(path)
 
 
 func new_game() -> void:
@@ -142,9 +128,6 @@ func new_game() -> void:
     update_figure()
 
 
-# =============================================================================
-# Settings Management
-# =============================================================================
 func apply_difficulty() -> void:
     match selected_difficulty:
         Difficulty.EASY:
@@ -155,7 +138,7 @@ func apply_difficulty() -> void:
             max_mistakes = 4
 
     new_game()
-    
+
 
 func apply_keyboard_layout() -> void:
     pass
@@ -169,63 +152,6 @@ func apply_settings() -> void:
     pass
 
 
-# =============
-# UI Updates
-# =============
-func update_misses_label() -> void:
-    misses_label.text = "Misses (%d/%d):" % [
-        wrong_letters.size(),
-        max_mistakes
-    ]
-
-
-func update_hint_button() -> void:
-    hint_button.text = "Hint (%d)" % (MAX_HINTS - hints_used)
-    hint_button.disabled = hints_used >= MAX_HINTS
-    
-
-func update_word_display() -> void:
-    var display: Array[String] = []
-
-    for i in range(selected_word.length()):
-        var letter := selected_word[i]
-
-        if should_show_letter(letter):
-            display.append(letter)
-            disable_letter_button(letter)
-
-        else:
-            display.append("_")
-
-    current_word_label.text = " ".join(display)
-
-
-func update_missed_letters() -> void:
-    var display_letters: Array[String] = wrong_letters.duplicate()
-    display_letters.sort()
-    misses_label.text = "Misses (%d/%d):" % [
-        wrong_letters.size(),
-        max_mistakes
-    ]
-    used_letters_label.text = " ".join(display_letters)
-
-
-func update_figure() -> void:
-    dummy_anim.stop()
-    if dummy_anim.sprite_frames == null:
-        return
-
-    var anim_name: StringName = &"default"
-    var frame_count: int = dummy_anim.sprite_frames.get_frame_count(anim_name)
-    if frame_count <= 0:
-        return
-
-    var max_frame: int = frame_count - 1
-    dummy_anim.frame = clampi(mistakes, 0, max_frame)
-
-# =============
-# Game State
-# =============
 func process_wrong_guess() -> void:
     mistakes += 1
     update_misses_label()
@@ -284,6 +210,61 @@ func should_show_letter(letter: String) -> bool:
     return false
 
 
+# ================
+# Gameplay UI Updates
+# ================
+func update_misses_label() -> void:
+    misses_label.text = "Misses (%d/%d):" % [
+        wrong_letters.size(),
+        max_mistakes
+    ]
+
+
+func update_hint_button() -> void:
+    hint_button.text = "Hint (%d)" % (MAX_HINTS - hints_used)
+    hint_button.disabled = hints_used >= MAX_HINTS
+    
+
+func update_word_display() -> void:
+    var display: Array[String] = []
+
+    for i in range(selected_word.length()):
+        var letter := selected_word[i]
+
+        if should_show_letter(letter):
+            display.append(letter)
+            disable_letter_button(letter)
+
+        else:
+            display.append("_")
+
+    current_word_label.text = " ".join(display)
+
+
+func update_missed_letters() -> void:
+    var display_letters: Array[String] = wrong_letters.duplicate()
+    display_letters.sort()
+    misses_label.text = "Misses (%d/%d):" % [
+        wrong_letters.size(),
+        max_mistakes
+    ]
+    used_letters_label.text = " ".join(display_letters)
+
+
+func update_figure() -> void:
+    dummy_anim.stop()
+    if dummy_anim.sprite_frames == null:
+        return
+
+    var anim_name: StringName = &"default"
+    var frame_count: int = dummy_anim.sprite_frames.get_frame_count(anim_name)
+    if frame_count <= 0:
+        return
+
+    var max_frame: int = frame_count - 1
+    dummy_anim.frame = clampi(mistakes, 0, max_frame)
+
+
 # =================
 # Keyboard Helpers
 # =================
@@ -327,30 +308,10 @@ func update_keyboard_layout() -> void:
     alpha_keyboard_panel.visible = not use_qwerty
     qwerty_keyboard_panel.visible = use_qwerty
 
+
 #============
-# Signals
+# Event Handlers
 #============
-func _on_letter_button_pressed(button: Button) -> void:
-    var letter: String = button.text.to_upper()
-
-    button.disabled = true
-
-    if selected_word.contains(letter):
-        guessed_letters.append(letter)
-    else:
-        wrong_letters.append(letter)
-        process_wrong_guess()
-
-        if mistakes >= max_mistakes:
-            return
-
-    update_word_display()
-    update_missed_letters()
-
-    if is_word_complete():
-        win_game()
-
-
 func _on_gameplay_settings_button_pressed() -> void:
     settings_overlay.visible = true
 
@@ -358,24 +319,15 @@ func _on_gameplay_settings_button_pressed() -> void:
 func _on_settings_overlay_close_button_pressed() -> void:
     settings_overlay.visible = false
 
-
-func _on_keyboard_layout_option_button_item_selected(index: int) -> void:
+func _on_keyboard_changed(index: int) -> void:
     selected_keyboard_layout = index as KeyboardLayout
     update_keyboard_layout()
     update_word_display()
 
 
-func _on_difficulty_options_item_selected(index: int) -> void:
+func _on_difficulty_changed(index: int) -> void:
     selected_difficulty = index as Difficulty
     apply_difficulty()
-
-
-func _on_new_game_button_pressed() -> void:
-    new_game()
-
-
-func _on_quit_button_pressed() -> void:
-    get_tree().quit()
 
 
 func _on_hint_button_pressed() -> void:
@@ -405,3 +357,53 @@ func _on_hint_button_pressed() -> void:
 
     if is_word_complete():
         win_game()
+
+
+func _on_letter_button_pressed(button: Button) -> void:
+    var letter: String = button.text.to_upper()
+
+    button.disabled = true
+
+    if selected_word.contains(letter):
+        guessed_letters.append(letter)
+    else:
+        wrong_letters.append(letter)
+        process_wrong_guess()
+
+        if mistakes >= max_mistakes:
+            return
+
+    update_word_display()
+    update_missed_letters()
+
+    if is_word_complete():
+        win_game()
+
+
+func _on_new_game_button_pressed() -> void:
+    new_game()
+
+
+func _on_quit_button_pressed() -> void:
+    get_tree().quit()
+
+
+#============
+# Load Service
+#============
+func load_words(path: String) -> Array[String]:
+    var words: Array[String] = []
+
+    if not FileAccess.file_exists(path):
+        push_error("Word list not found: %s" % path)
+        return words
+
+    var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+
+    while not file.eof_reached():
+        var word: String = file.get_line().strip_edges()
+
+        if not word.is_empty():
+            words.append(word.to_upper())
+
+    return words
