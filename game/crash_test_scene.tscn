@@ -14,9 +14,9 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_olvgr"]
 content_margin_left = 12.0
-content_margin_top = 12.0
+content_margin_top = 8.0
 content_margin_right = 12.0
-content_margin_bottom = 12.0
+content_margin_bottom = 8.0
 bg_color = Color(0.90588236, 0.9529412, 0.9529412, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hg603"]
@@ -167,7 +167,6 @@ layout_mode = 2
 theme_override_constants/separation = 12
 
 [node name="StatusLabelPanel" type="PanelContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer" unique_id=870495647]
-custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_olvgr")
 
@@ -219,6 +218,11 @@ theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer" unique_id=706218511]
 layout_mode = 2
+
+[node name="CategoryLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=1534838488]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Category: selected_word_list"
 
 [node name="CurrentWordLabel" type="Label" parent="GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer" unique_id=819650557]
 layout_mode = 2
@@ -690,7 +694,7 @@ text = "Keyboard Layout"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="KeyboardLayoutOptionButton" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow" unique_id=593059054]
+[node name="KeyboardLayoutOptions" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow" unique_id=593059054]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme = ExtResource("3_shpn6")
@@ -712,7 +716,7 @@ text = "Word Lists"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="WordListOptionButton" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListRow" unique_id=934280221]
+[node name="WordListOptions" type="OptionButton" parent="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListRow" unique_id=934280221]
 layout_mode = 2
 theme = ExtResource("3_shpn6")
 selected = 0
@@ -985,8 +989,8 @@ text = "Cancel"
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton" to="." method="_on_hint_button_pressed"]
 [connection signal="pressed" from="GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/DifficultyRow/DifficultyOptions" to="SettingsOverlay" method="_on_difficulty_options_item_selected"]
-[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptionButton" to="SettingsOverlay" method="_on_keyboard_layout_option_button_item_selected"]
-[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListRow/WordListOptionButton" to="SettingsOverlay" method="_on_word_list_option_button_item_selected"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/KeyboardLayoutRow/KeyboardLayoutOptions" to="SettingsOverlay" method="_on_keyboard_layout_options_item_selected"]
+[connection signal="item_selected" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/WordListRow/WordListOptions" to="SettingsOverlay" method="_on_word_list_options_item_selected"]
 [connection signal="text_changed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminPinLineEdit" to="SettingsOverlay" method="_on_admin_pin_line_edit_text_changed"]
 [connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/LockedAdminHBox/AdminAccessUnlockButton" to="SettingsOverlay" method="_on_admin_access_unlock_button_pressed"]
 [connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/VBoxContainer/AdminAccessRow/UnlockedAdminHBox/ManageProfilesButton" to="SettingsOverlay" method="_on_manage_profiles_button_pressed"]

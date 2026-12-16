@@ -1,16 +1,28 @@
+# /game/crash_test_scene.gd
 extends Control
 
+# ================
 # Gameplay
-@onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
-@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
-@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
+# ================
+# Word Content
+@onready var category_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CategoryLabel
 @onready var current_word_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/CurrentWordLabel
-@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
-@onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
+@onready var misses_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/MissesLabel
+@onready var used_letters_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/WordContent/WordPanel/MarginContainer/VBoxContainer/UsedLettersLabel
+
+# Figure Content
+@onready var dummy_anim: AnimatedSprite2D = $GameplayContainer/GameplayMargin/VBoxContainer/HBoxContainer/FigureContent/FigurePanel/DummyRig2d/DummyAnim
+
+# Keyboard Container
 @onready var keyboard_container: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer
-@onready var alpha_grid: GridContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid
 @onready var alpha_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel
+@onready var alpha_grid: GridContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/AlphaKeyboardPanel/AlphaGrid
+
 @onready var qwerty_keyboard_panel: CenterContainer = $GameplayContainer/GameplayMargin/VBoxContainer/GameplayVBox/KeyboardContainer/QwertyKeyboardPanel
+
+@onready var status_label: Label = $GameplayContainer/GameplayMargin/VBoxContainer/StatusLabelPanel/StatusLabel
+@onready var hint_button: Button = $GameplayContainer/GameplayMargin/VBoxContainer/FooterBar/HintButton
+
 
 # Settings Overlay
 @onready var settings_overlay: SettingsOverlay = $SettingsOverlay
@@ -29,10 +41,11 @@ var wrong_letters: Array[String] = []
 var selected_word: String = ""
 var mistakes: int = 0
 var hints_used: int = 0
+var max_hints: int = 3
+var admin_pin: String = "51423"
 
 # Constants
-const MAX_HINTS: int = 3
-const ADMIN_PIN: String = "54123"
+const HARD_FRAMES: Array[int] = [0, 1, 2, 4, 6]
 
 # Overlays
 var admin_unlocked: bool = false
@@ -62,26 +75,30 @@ var available_word_lists: Dictionary = {
 # Lifecycle
 # ================
 func _ready() -> void:
-    settings_overlay.keyboard_changed.connect(
-        _on_keyboard_changed
-    )
+    # Poll Initial states
+    selected_difficulty = settings_overlay.get_current_difficulty() as Difficulty
+    selected_keyboard_layout = settings_overlay.get_current_keyboard_layout() as KeyboardLayout
+    selected_word_list = settings_overlay.get_selected_word_list_name()
+    
+
+    # Listen for state changes
     settings_overlay.difficulty_changed.connect(
         _on_difficulty_changed
     )
-
+    settings_overlay.keyboard_changed.connect(
+        _on_keyboard_changed
+    )
+    settings_overlay.word_list_changed.connect(
+        _on_word_list_changed
+    )
     settings_overlay.settings_overlay_close_requested.connect(
         _on_settings_overlay_close_button_pressed
     )
-    selected_word_list = settings_overlay.get_selected_word_list_name()
-    load_selected_word_list()
-    update_keyboard_layout()
 
     for button: Button in get_keyboard_buttons():
         button.pressed.connect(
         _on_letter_button_pressed.bind(button)
     )
-
-    update_misses_label()
 
     if not admin_unlocked:
         settings_overlay.lock_admin()
@@ -89,12 +106,21 @@ func _ready() -> void:
         word_list_manager_overlay.visible = false
 
 
+    load_selected_word_list()
+    update_category_label(selected_word_list)
+    update_keyboard_layout()
+    update_misses_label()
     new_game()
 
 
 # ================
 # Game Rules and Game State
 # ================
+
+## Loads the currently selected word list into memory.
+## Uses selected_word_list as a dictionary key and populates
+## the word_list array with words from the corresponding file.
+## Returns without changes if the selected list is unavailable.
 func load_selected_word_list() -> void:
     if not available_word_lists.has(selected_word_list):
         return
@@ -103,18 +129,37 @@ func load_selected_word_list() -> void:
     word_list = load_words(path)
 
 
+## Resets gameplay state and starts a fresh round.
+## Chooses a random word, clears guesses and mistakes,
+## re-enables keyboard input, resets hints, and updates
+## all gameplay UI elements.
 func new_game() -> void:
     if word_list.is_empty():
         return
 
-    status_label.text = ""
+    status_label.text = "A survival puzzle game of letter-guessing mechanical safety"
+    status_label.add_theme_color_override(
+        "font_color",
+        Color("171919")
+    )
     selected_word = word_list.pick_random()
+
 
     for button: Button in get_keyboard_buttons():
         button.disabled = false
 
     guessed_letters.clear()
     wrong_letters.clear()
+
+    if selected_difficulty == Difficulty.EASY:
+        var first_letter := selected_word[0]
+        var last_letter := selected_word[selected_word.length() - 1]
+
+        guessed_letters.append(first_letter)
+
+        if first_letter != last_letter:
+            guessed_letters.append(last_letter)
+
 
     mistakes = 0
     hints_used = 0
@@ -126,32 +171,53 @@ func new_game() -> void:
     update_missed_letters()
     update_misses_label()
     update_figure()
+    update_category_label(selected_word_list)
 
 
+## Applies rules for the currently selected difficulty.
+## Configures gameplay limits such as allowed mistakes
+## and available hints, then starts a new game using
+## those rules.
 func apply_difficulty() -> void:
     match selected_difficulty:
         Difficulty.EASY:
             max_mistakes = 6
+            max_hints = 3
         Difficulty.NORMAL:
             max_mistakes = 6
+            max_hints = 2
         Difficulty.HARD:
             max_mistakes = 4
+            max_hints = 1
 
     new_game()
 
 
+## Applies the currently selected keyboard layout.
+## Shows the active keyboard and hides inactive layouts.
+## Intended to centralize keyboard layout configuration.
 func apply_keyboard_layout() -> void:
     pass
 
 
+## Applies the currently selected word list.
+## Intended to load the selected category and refresh
+## the game using the new word collection.
 func apply_word_list() -> void:
     pass
 
 
+## Applies all user-configurable settings.
+## Intended as a central entry point when multiple
+## settings must be refreshed together.
 func apply_settings() -> void:
     pass
 
 
+## Processes an incorrect guess.
+## Increases the mistake count, updates gameplay visuals,
+## and checks whether the player has exhausted all allowed
+## mistakes and should lose the game.
 func process_wrong_guess() -> void:
     mistakes += 1
     update_misses_label()
@@ -161,8 +227,11 @@ func process_wrong_guess() -> void:
     if mistakes >= max_mistakes:
         lose_game()
         return
-    
 
+
+## Ends the current game with a victory.
+## Displays a win message, disables hints and keyboard
+## input, and prevents further guessing.
 func win_game() -> void:
     status_label.text = "You Win!"
     hint_button.disabled = true
@@ -171,8 +240,11 @@ func win_game() -> void:
     Color("7ecf84")
     )
     disable_keyboard()
-    
 
+
+## Ends the current game with a loss.
+## Reveals the answer, displays a loss message, disables
+## hints, and prevents further guessing.
 func lose_game() -> void:
     status_label.text = "You Lose!"
     status_label.add_theme_color_override(
@@ -185,34 +257,43 @@ func lose_game() -> void:
     disable_keyboard()
 
 
+## Returns true when every letter in the selected word
+## has been guessed. Used to determine whether the player
+## has completed the puzzle.
 func is_word_complete() -> bool:
     for letter: String in selected_word:
-        if not guessed_letters.has(letter):
+        if not should_show_letter(letter):
             return false
 
     return true
 
 
+## Determines whether a letter should currently be visible.
+## Letters already guessed are always shown. Easy mode also
+## reveals the first and last letters of the selected word.
 func should_show_letter(letter: String) -> bool:
-    if guessed_letters.has(letter):
-        return true
-
-    if selected_difficulty == Difficulty.EASY:
-        var first_letter := selected_word[0]
-        var last_letter := selected_word[selected_word.length() - 1]
-
-        if letter == first_letter:
-            return true
-
-        if letter == last_letter:
-            return true
-
-    return false
+    # if guessed_letters.has(letter):
+    #     return true
+    # if selected_difficulty == Difficulty.EASY:
+    #     var first_letter := selected_word[0]
+    #     var last_letter := selected_word[selected_word.length() - 1]
+    #     if letter == first_letter:
+    #         return true
+    #     if letter == last_letter:
+    #         return true
+    # print("from should_show_lette() Selected word: ", selected_word)
+    # print("from show_show_letter() Guessed letters: ", guessed_letters)
+    # return false
+    return guessed_letters.has(letter)
 
 
 # ================
 # Gameplay UI Updates
 # ================
+
+## Refreshes the misses counter label to show the current
+## number of incorrect guesses and the maximum allowed
+## mistakes for the active difficulty.
 func update_misses_label() -> void:
     misses_label.text = "Misses (%d/%d):" % [
         wrong_letters.size(),
@@ -220,11 +301,18 @@ func update_misses_label() -> void:
     ]
 
 
+## Updates the hint button text and disabled state to
+## reflect the number of remaining hints available to
+## the player.
 func update_hint_button() -> void:
-    hint_button.text = "Hint (%d)" % (MAX_HINTS - hints_used)
-    hint_button.disabled = hints_used >= MAX_HINTS
+    hint_button.text = "Hint (%d)" % (max_hints - hints_used)
+    hint_button.disabled = hints_used >= max_hints
     
 
+## Rebuilds the displayed word based on the current game
+## state. Revealed letters are shown, hidden letters are
+## displayed as underscores, and exposed letters have
+## their keyboard buttons disabled.
 func update_word_display() -> void:
     var display: Array[String] = []
 
@@ -233,7 +321,7 @@ func update_word_display() -> void:
 
         if should_show_letter(letter):
             display.append(letter)
-            disable_letter_button(letter)
+            refresh_keyboard_buttons()
 
         else:
             display.append("_")
@@ -241,6 +329,9 @@ func update_word_display() -> void:
     current_word_label.text = " ".join(display)
 
 
+## Refreshes the list of incorrect letters guessed by the
+## player. Letters are displayed alphabetically alongside
+## the current misses counter.
 func update_missed_letters() -> void:
     var display_letters: Array[String] = wrong_letters.duplicate()
     display_letters.sort()
@@ -251,9 +342,18 @@ func update_missed_letters() -> void:
     used_letters_label.text = " ".join(display_letters)
 
 
+## Updates the crash-test dummy visual to reflect the
+## player's current mistake count. Hard mode uses a custom
+## frame sequence while other difficulties advance through
+## the animation frames normally.
 func update_figure() -> void:
     dummy_anim.stop()
     if dummy_anim.sprite_frames == null:
+        return
+
+    if selected_difficulty == Difficulty.HARD:
+        var index: int = mini(mistakes, HARD_FRAMES.size())
+        dummy_anim.frame = HARD_FRAMES[index]
         return
 
     var anim_name: StringName = &"default"
@@ -265,9 +365,30 @@ func update_figure() -> void:
     dummy_anim.frame = clampi(mistakes, 0, max_frame)
 
 
+## Shows the selected keyboard layout and hides the
+## inactive layout. Used when the player changes between
+## ABC and QWERTY keyboard modes.
+func update_keyboard_layout() -> void:
+    var use_qwerty: bool = (selected_keyboard_layout == KeyboardLayout.QWERTY)
+    alpha_keyboard_panel.visible = not use_qwerty
+    qwerty_keyboard_panel.visible = use_qwerty
+
+
+## Updates the category label to display the currently
+## selected word list.
+func update_category_label(new_label: String) -> void:
+    category_label.text = "Category: " + new_label
+
+## 
+
 # =================
 # Keyboard Helpers
 # =================
+
+## Returns all letter buttons from every keyboard layout.
+## Used when connecting button signals or resetting the
+## game state regardless of which keyboard is currently
+## visible.
 func get_keyboard_buttons() -> Array[Button]:
     var buttons: Array[Button] = []
 
@@ -277,6 +398,9 @@ func get_keyboard_buttons() -> Array[Button]:
     return buttons
 
 
+## Returns the keyboard currently selected by the player.
+## Used by helper methods that should operate only on the
+## active keyboard layout.
 func get_active_keyboard() -> Control:
     if selected_keyboard_layout == KeyboardLayout.ABC:
         return alpha_grid
@@ -284,17 +408,19 @@ func get_active_keyboard() -> Control:
     return qwerty_keyboard_panel
 
 
-func disable_letter_button(letter: String) -> void:
-    var keyboard: Control = get_active_keyboard()
+## Refreshes the active keyboard to match the current game
+## state. Previously guessed and incorrect letters are
+## disabled so keyboard layout changes preserve gameplay progress.
+func refresh_keyboard_buttons() -> void:
+    for button: Button in get_keyboard_buttons():
+        button.disabled = (
+            guessed_letters.has(button.text)
+            or wrong_letters.has(button.text)
+        )
 
-    for child: Node in keyboard.get_children():
-        var button := child as Button
 
-        if button and button.text == letter:
-            button.disabled = true
-            return
-
-
+## Disables all letter buttons to prevent further input.
+## Called after the player wins or loses the game.
 func disable_keyboard():
     for child: Node in alpha_grid.get_children():
         var button: Button = child as Button
@@ -303,35 +429,55 @@ func disable_keyboard():
             button.disabled = true
 
 
-func update_keyboard_layout() -> void:
-    var use_qwerty: bool = (selected_keyboard_layout == KeyboardLayout.QWERTY)
-    alpha_keyboard_panel.visible = not use_qwerty
-    qwerty_keyboard_panel.visible = use_qwerty
-
-
 #============
 # Event Handlers
 #============
+
+## Opens the gameplay settings overlay when the settings
+## button is pressed by the player.
 func _on_gameplay_settings_button_pressed() -> void:
     settings_overlay.visible = true
 
 
+## Hides the settings overlay after it emits its close
+## request signal.
 func _on_settings_overlay_close_button_pressed() -> void:
     settings_overlay.visible = false
 
-func _on_keyboard_changed(index: int) -> void:
-    selected_keyboard_layout = index as KeyboardLayout
-    update_keyboard_layout()
-    update_word_display()
 
-
+## Responds to a difficulty change emitted by the
+## SettingsOverlay. Updates the selected difficulty and
+## applies the corresponding gameplay rules.
 func _on_difficulty_changed(index: int) -> void:
     selected_difficulty = index as Difficulty
     apply_difficulty()
 
 
+## Responds to a keyboard layout change emitted by the
+## SettingsOverlay. Switches the active keyboard and
+## refreshes the displayed word state.
+func _on_keyboard_changed(index: int) -> void:
+    selected_keyboard_layout = index as KeyboardLayout
+    update_keyboard_layout()
+    refresh_keyboard_buttons()
+    update_word_display()
+
+
+## Responds to a word list change emitted by the
+## SettingsOverlay. Loads the selected category and
+## starts a new game using words from that list.
+func _on_word_list_changed(word_list_name: String) -> void:
+    selected_word_list = word_list_name
+    update_category_label(selected_word_list)
+    load_selected_word_list()
+    new_game()
+
+
+## Reveals a random unguessed letter and consumes a hint.
+## Updates gameplay UI and checks whether the revealed
+## letter completes the word.
 func _on_hint_button_pressed() -> void:
-    if hints_used >= MAX_HINTS:
+    if hints_used >= max_hints:
         return
 
     var hidden_letters: Array[String] = []
@@ -347,7 +493,7 @@ func _on_hint_button_pressed() -> void:
     var hint_letter: String = hidden_letters.pick_random()
 
     guessed_letters.append(hint_letter)
-    disable_letter_button(hint_letter)
+    refresh_keyboard_buttons()
 
     hints_used += 1
 
@@ -359,6 +505,9 @@ func _on_hint_button_pressed() -> void:
         win_game()
 
 
+## Handles a player letter guess from the active keyboard.
+## Records correct guesses, processes incorrect guesses,
+## updates gameplay UI, and checks win or loss conditions.
 func _on_letter_button_pressed(button: Button) -> void:
     var letter: String = button.text.to_upper()
 
@@ -380,10 +529,12 @@ func _on_letter_button_pressed(button: Button) -> void:
         win_game()
 
 
+## Starts a fresh game using the currently selected
+## settings and loaded word list.
 func _on_new_game_button_pressed() -> void:
     new_game()
 
-
+## Closes the application when the Quit button is pressed.
 func _on_quit_button_pressed() -> void:
     get_tree().quit()
 
@@ -391,6 +542,13 @@ func _on_quit_button_pressed() -> void:
 #============
 # Load Service
 #============
+
+## Loads words from a text file and returns them as an
+## array of uppercase strings.
+##
+## Each non-empty line in the file becomes a playable
+## word. Missing files return an empty array and log
+## an error to the Godot console.
 func load_words(path: String) -> Array[String]:
     var words: Array[String] = []
 
